@@ -13,9 +13,9 @@ wildcardcmp(const char *pattern, const char *string) {
   // loop 1 char at a time
   while (1) {
     if (!*string) {
+      while ('*' == *pattern) pattern++;
       if (!*pattern) return 1;
-      if ('*' == *pattern) return 1;
-      if (!*s) return 0;
+      if (!s || !*s) return 0;
       string = s++;
       pattern = w;
       continue;
