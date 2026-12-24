@@ -20,6 +20,13 @@ main(void) {
   assert(0 == wildcardcmp("foo", "foobar"));
   assert(0 == wildcardcmp("bar*", "foobar"));
   assert(0 == wildcardcmp("f*R", "foobar"));
+  assert(0 == wildcardcmp("a", ""));
+  assert(0 == wildcardcmp("foobar", "foo"));
+  assert(0 == wildcardcmp("foo*bar", "foo"));
+  assert(0 == wildcardcmp("*bar", ""));
+  assert(1 == wildcardcmp("", ""));
+  assert(1 == wildcardcmp("*", ""));
+  assert(1 == wildcardcmp("foo**", "foo"));
   // malformed
   assert(0 == wildcardcmp(NULL, "foobar"));
   assert(0 == wildcardcmp("foobar", NULL));
